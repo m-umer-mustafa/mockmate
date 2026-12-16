@@ -121,7 +121,7 @@ export default function Interview() {
       <Header
         right={
           <>
-            <span>
+            <span className="min-w-0 truncate">
               {session.roleLabel} · {session.level}
             </span>
             <div className="flex gap-1.5">
@@ -132,7 +132,7 @@ export default function Interview() {
           </>
         }
       />
-      <main className="mx-auto grid max-w-6xl gap-8 px-6 pb-16 lg:grid-cols-[22rem_1fr]">
+      <main className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 pb-16 sm:px-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <aside className="flex flex-col items-center gap-4 lg:sticky lg:top-6 lg:self-start">
           <Orb state={orbState} level={listener.level} size={280} />
           <motion.p key={caption} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="font-mono text-xs uppercase tracking-[0.25em] text-muted">

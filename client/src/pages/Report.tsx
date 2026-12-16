@@ -34,8 +34,8 @@ export default function Report() {
   return (
     <div className="studio-bg min-h-screen">
       <Header right={<Link to="/" className="font-semibold text-violet hover:underline">New interview</Link>} />
-      <main className="mx-auto max-w-6xl space-y-8 px-6 pb-20">
-        <section className="card grid items-center gap-8 p-8 md:grid-cols-[auto_1fr_auto]">
+      <main className="mx-auto max-w-6xl space-y-8 px-4 pb-20 sm:px-6">
+        <section className="card grid grid-cols-[minmax(0,1fr)] items-center justify-items-center gap-8 p-5 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)_auto] md:justify-items-stretch">
           <ScoreRing value={s.overall} size={180} label="overall" />
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">

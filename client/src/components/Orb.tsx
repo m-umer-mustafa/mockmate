@@ -15,13 +15,13 @@ export default function Orb({ state, level = 0, size = 260 }: Props) {
       ? { type: "spring" as const, stiffness: 300, damping: 18 }
       : { duration: state === "speaking" ? 1.1 : 4, repeat: Infinity, ease: "easeInOut" as const };
   return (
-    <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+    <div className="relative grid aspect-square place-items-center" style={{ width: `min(${size}px, 78vw)` }}>
       <motion.div
         className="absolute inset-0 rounded-full"
         animate={{ opacity: state === "idle" ? 0.35 : 0.6, scale: state === "listening" ? 1.1 + level * 0.4 : 1.05 }}
         style={{ background: "radial-gradient(circle, rgb(91 69 255 / 0.35), transparent 65%)" }}
       />
-      <motion.div animate={{ scale }} transition={transition} className="relative" style={{ width: size * 0.72, height: size * 0.72 }}>
+      <motion.div animate={{ scale }} transition={transition} className="relative" style={{ width: "72%", height: "72%" }}>
         <motion.div
           className="blob absolute inset-0"
           animate={{ rotate: state === "thinking" ? 360 : 0 }}

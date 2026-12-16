@@ -109,13 +109,13 @@ export default function Setup() {
   return (
     <div className="studio-bg min-h-screen">
       <Header right={<a href="https://github.com/m-umer-mustafa/mockmate" className="hover:text-ink">GitHub</a>} />
-      <main className="mx-auto max-w-6xl px-6 pb-20">
-        <section className="grid items-center gap-8 py-6 md:grid-cols-[1.2fr_1fr]">
+      <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <section className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-6 md:grid-cols-[1.2fr_1fr]">
           <div>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-4 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 font-mono text-xs text-muted ring-1 ring-line">
               <span className="h-2 w-2 rounded-full bg-lime" /> Voice interviews in your browser
             </motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+            <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="font-display text-4xl font-bold leading-[1.05] tracking-tight [overflow-wrap:anywhere] sm:text-5xl md:text-6xl">
               Practise the interview <span className="text-violet">before</span> the interview.
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mt-5 max-w-lg text-lg text-muted">
@@ -127,7 +127,7 @@ export default function Setup() {
           </div>
         </section>
 
-        <section className="card grid gap-8 p-6 md:grid-cols-2 md:p-8">
+        <section className="card grid grid-cols-[minmax(0,1fr)] gap-8 p-4 sm:p-6 md:grid-cols-2 md:p-8">
           <div className="space-y-6">
             <div>
               <p className="mb-3 font-display font-semibold">Role</p>
