@@ -1,13 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { claudeClient } from "./userKey.js";
 
-// Claude is optional. With ANTHROPIC_API_KEY set it tailors questions to a
-// pasted job description and writes coaching feedback plus a model answer.
-// Without it, MockMate uses its built-in question bank and rule-based feedback.
-const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
-export const claudeEnabled = Boolean(client);
+// Claude is optional. With an Anthropic API key (the visitor's own, or
+// ANTHROPIC_API_KEY on the server) it tailors questions to a pasted job
+// description and writes coaching feedback plus a model answer. Without one,
+// MockMate uses its built-in question bank and rule-based feedback.
 const MODEL = "claude-opus-5-5";
 
-async function structured({ system, prompt, schema, effort = "low", maxTokens = 6000 }) {
+async function structured({ client, system, prompt, schema, effort = "low", maxTokens = 6000 }) {
   try {
     const response = await client.beta.messages.create({
       model: MODEL,
@@ -22,16 +22,18 @@ async function structured({ system, prompt, schema, effort = "low", maxTokens = 
     const text = response.content.find((b) => b.type === "text")?.text;
     return text ? JSON.parse(text) : null;
   } catch (error) {
-    if (error instanceof Anthropic.APIError) console.warn(`[claude] API error ${error.status}: ${error.message}`);
+    if (error instanceof Anthropic.APIError) console.warn(`[claude] API error ${error.status}`);
     else console.warn("[claude] request failed:", error.message);
     return null;
   }
 }
 
 /** Generates interview questions tailored to a job description. Returns null on failure. */
-export async function tailorQuestions({ roleLabel, level, jobDescription, count, mix }) {
+export async function tailorQuestions({ roleLabel, level, jobDescription, count, mix, key }) {
+  const client = claudeClient(key);
   if (!client) return null;
   const data = await structured({
+    client,
     effort: "medium",
     system:
       "You are a senior engineer preparing a realistic interview. Write clear spoken questions (one sentence or two) and 3-5 short key points a strong answer covers.",
@@ -61,9 +63,11 @@ export async function tailorQuestions({ roleLabel, level, jobDescription, count,
 }
 
 /** Writes personalised feedback for one answer, given the automatic scores. */
-export async function coachAnswer({ question, answer, result }) {
+export async function coachAnswer({ question, answer, result, key }) {
+  const client = claudeClient(key);
   if (!client) return null;
   return structured({
+    client,
     system:
       "You are a supportive but honest interview coach for junior engineers. Be specific, refer to what the candidate actually said, and keep each bullet under 30 words. No emojis.",
     prompt: `Question: ${question.text}\nKey points: ${question.keyPoints.join("; ")}\nAutomatic scores (0-100): ${JSON.stringify(result.scores)}\n\nCandidate's answer (speech transcript):\n${answer}`,

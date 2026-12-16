@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import Header from "../components/Header";
+import { useServerKey } from "../components/AiKeyMenu";
+import { useAiKey } from "../lib/aiKey";
 import Orb from "../components/Orb";
 import { api, scoreColor, type HistoryRow, type Role } from "../lib/api";
 
@@ -65,7 +67,9 @@ function Trend({ rows }: { rows: HistoryRow[] }) {
 export default function Setup() {
   const navigate = useNavigate();
   const [roles, setRoles] = useState<Role[]>([]);
-  const [claude, setClaude] = useState(false);
+  const aiKey = useAiKey();
+  const serverKey = useServerKey();
+  const claude = Boolean(aiKey) || serverKey;
   const [role, setRole] = useState("mern");
   const [level, setLevel] = useState<"Intern" | "Junior" | "Mid-level">("Junior");
   const [type, setType] = useState<"mixed" | "technical" | "behavioral">("mixed");
@@ -79,7 +83,6 @@ export default function Setup() {
   useEffect(() => {
     api.meta().then((m) => {
       setRoles(m.roles);
-      setClaude(m.claude);
     });
     api.history().then(setHistory);
   }, []);

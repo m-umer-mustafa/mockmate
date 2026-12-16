@@ -5,14 +5,17 @@ import { Session } from "../models.js";
 import { ROLES } from "../data/questions.js";
 import { detectSkills, planInterview } from "../lib/plan.js";
 import { ruleFeedback, scoreAnswer } from "../lib/scoring.js";
-import { claudeEnabled, coachAnswer, tailorQuestions } from "../ai/claude.js";
+import { coachAnswer, tailorQuestions } from "../ai/claude.js";
+import { addKeyRoutes, claudeAvailable, serverHasKey, userKey } from "../ai/userKey.js";
 
 const router = express.Router();
+router.use(userKey);
+addKeyRoutes(router);
 
 router.param("id", (_req, res, next, id) => (mongoose.isValidObjectId(id) ? next() : res.status(404).json({ error: "Not found." })));
 
-router.get("/meta", (_req, res) =>
-  res.json({ roles: Object.entries(ROLES).map(([id, r]) => ({ id, ...r })), claude: claudeEnabled }),
+router.get("/meta", (req, res) =>
+  res.json({ roles: Object.entries(ROLES).map(([id, r]) => ({ id, ...r })), claude: claudeAvailable(req.anthropicKey), serverKey: serverHasKey }),
 );
 
 router.post("/jd/skills", (req, res) => res.json({ skills: detectSkills(req.body?.text) }));
@@ -44,7 +47,7 @@ router.post("/sessions", async (req, res) => {
   let questions = null;
   let tailored = false;
   if (jobDescription.trim().length > 80) {
-    questions = await tailorQuestions({ roleLabel: ROLES[role].label, level, jobDescription, count, mix: type });
+    questions = await tailorQuestions({ roleLabel: ROLES[role].label, level, jobDescription, count, mix: type, key: req.anthropicKey });
     tailored = Boolean(questions);
   }
   questions ??= planInterview({ role, type, count, skills }).map(({ text, type: t, keyPoints }) => ({ text, type: t, keyPoints }));
@@ -90,7 +93,7 @@ router.post("/sessions/:id/questions/:index/answer", async (req, res) => {
   const question = s.questions[i];
   const { transcript, seconds } = parsed.data;
   const result = await scoreAnswer({ question, answer: transcript, seconds });
-  const coached = transcript.trim().split(/\s+/).length >= 8 ? await coachAnswer({ question, answer: transcript, result }) : null;
+  const coached = transcript.trim().split(/\s+/).length >= 8 ? await coachAnswer({ question, answer: transcript, result, key: req.anthropicKey }) : null;
   const feedback = coached ? { ...coached, source: "claude" } : { ...ruleFeedback(question, result), source: "rules" };
 
   question.answer = { transcript, seconds, ...result, feedback };

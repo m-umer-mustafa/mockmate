@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
+import AiKeyMenu from "./AiKeyMenu";
 
 export default function Header({ right }: { right?: ReactNode }) {
   return (
@@ -10,7 +11,10 @@ export default function Header({ right }: { right?: ReactNode }) {
         </span>
         <span className="font-display text-xl font-bold tracking-tight">MockMate</span>
       </Link>
-      <div className="flex items-center gap-4 text-sm text-muted">{right}</div>
+      <div className="flex items-center gap-4 text-sm text-muted">
+        <AiKeyMenu />
+        {right}
+      </div>
     </header>
   );
 }

@@ -6,6 +6,9 @@ import "./index.css";
 import Setup from "./pages/Setup";
 import Interview from "./pages/Interview";
 import Report from "./pages/Report";
+import { installAiKeyFetch } from "./lib/aiKey";
+
+installAiKeyFetch();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

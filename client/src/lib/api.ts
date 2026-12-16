@@ -36,7 +36,7 @@ const post = (url: string, body: unknown) =>
   fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export const api = {
-  meta: () => fetch("/api/meta").then((r) => json<{ roles: Role[]; claude: boolean }>(r)),
+  meta: () => fetch("/api/meta").then((r) => json<{ roles: Role[]; claude: boolean; serverKey: boolean }>(r)),
   skills: (text: string) => post("/api/jd/skills", { text }).then((r) => json<{ skills: string[] }>(r)),
   create: (body: object) => post("/api/sessions", body).then((r) => json<Session>(r)),
   session: (id: string) => fetch(`/api/sessions/${id}`).then((r) => json<Session>(r)),
