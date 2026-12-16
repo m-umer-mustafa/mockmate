@@ -1,5 +1,7 @@
 # MockMate
 
+**Live demo:** https://mockmate-uavp.onrender.com. Hosted on Render's free tier, so the first request after a quiet spell can take up to a minute while the server wakes up.
+
 **An AI mock interviewer that asks questions out loud, listens to your answer and tells you exactly what you missed.**
 
 Pick a role (Frontend, MERN, Backend or ML), optionally paste a job description, and MockMate runs a short voice interview. Every answer is transcribed live in the browser, then scored on four axes:
