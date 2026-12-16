@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --color-mist: #f4f2ff;
+  --color-ink: #16132b;
+  --color-muted: #6b6790;
+  --color-violet: #5b45ff;
+  --color-violet-soft: #e9e4ff;
+  --color-lime: #c6f432;
+  --color-coral: #ff7a59;
+  --color-line: #e3dff7;
+}
+
+body {
+  margin: 0;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.studio-bg {
+  background:
+    radial-gradient(40rem 26rem at 90% 0%, rgb(91 69 255 / 0.14), transparent 65%),
+    radial-gradient(36rem 24rem at 0% 100%, rgb(198 244 50 / 0.16), transparent 60%),
+    var(--color-mist);
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--color-line);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 40px -28px rgb(22 19 43 / 0.35);
+}
+
+@keyframes blob {
+  0%, 100% { border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%; }
+  50% { border-radius: 58% 42% 38% 62% / 55% 60% 40% 45%; }
+}
+.blob {
+  animation: blob 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+}
